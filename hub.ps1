@@ -27,15 +27,17 @@ function AnaMenu {
         EkraniTemizle
         Write-Host "[1] Otomatik Yedekleme Sistemi Kur (Oyunlar/Klasörler)"
         Write-Host "[2] Ekran Değiştirme Otomasyonu (ControlMyMonitor)"
-        Write-Host "[3] Çıkış"
+        Write-Host "[3] Torrent Hızlandırma (uTorrent Web / BitTorrent Web)"
+        Write-Host "[4] Çıkış"
         Write-Host "=====================================================" -ForegroundColor Cyan
         
-        $secim = Read-Host "Seçiminiz (1-3)"
+        $secim = Read-Host "Seçiminiz (1-4)"
         
         switch ($secim) {
             "1" { ModulCalistir "modules/yedekleme.ps1"; Write-Host "`nDevam etmek için Enter'a basın..."; Read-Host }
             "2" { ModulCalistir "modules/ekran.ps1"; Write-Host "`nDevam etmek için Enter'a basın..."; Read-Host }
-            "3" { exit }
+            "3" { ModulCalistir "modules/torrent.ps1"; Write-Host "`nDevam etmek için Enter'a basın..."; Read-Host }
+            "4" { exit }
             default { Write-Host "Hatalı Seçim!" -ForegroundColor Red; Start-Sleep 1 }
         }
     }
